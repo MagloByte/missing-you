@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing you</title>
+<meta name="description" content="Letters for you, written every time I miss you.">
+<meta property="og:title" content="Missing you">
+<meta property="og:description" content="Letters for you, written every time I miss you.">
+<meta property="og:image" content="https://maglobyte.github.io/missing-you/assets/hero.jpg">
+<meta name="theme-color" content="#1a1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1530'/%3E%3Cpath d='M7 11h18v12H7z' fill='%23f3ead9'/%3E%3Cpath d='M7 11l9 7 9-7' fill='none' stroke='%23e0457b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Missing you</div>
+  <a class="pill" href="#write" id="jump">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span id="jumpLabel">Write a letter</span>
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Letters for you, written every time I miss you.</h1>
+    <p class="ar" lang="ar" dir="rtl">كل ما اشتقتلِك، بكتبلِك هون</p>
+    <p class="count" id="count">Opening the letters…</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="letters" aria-label="Letters" id="letters"></section>
+
+  <aside class="side">
+    <div class="panel" id="write">
+      <h2>Write a letter</h2>
+      <form id="lockForm" autocomplete="off">
+        <p class="muted">Only the one who knows the word can write here.</p>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <p class="err" id="pwErr" role="alert"></p>
+        <button class="btn gold" type="submit" id="unlockBtn">Unlock</button>
+      </form>
+      <form id="writeForm" hidden>
+        <label for="msg">Your letter</label>
+        <textarea id="msg" rows="8" dir="auto" placeholder="I missed you today because…" required></textarea>
+        <p class="err" id="sendErr" role="alert"></p>
+        <div class="row">
+          <button class="btn ghost" type="button" id="lockBtn">Lock</button>
+          <button class="btn gold grow" type="submit" id="sendBtn">Send to her</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>For you, on GitHub</h2>
+      <p class="muted">Watch this repository and GitHub will tell you the moment a new letter lands. Want to answer? Write back there, any time.</p>
+      <div class="row wrap-row">
+        <a class="btn rose" href="https://github.com/MagloByte/missing-you/subscription">Watch for letters</a>
+        <a class="btn ghost" href="https://github.com/MagloByte/missing-you/issues/new?title=A%20letter%20back&body=">Write back</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>Made in Amman, for you.</span>
+  <span>Picture made with Higgsfield</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
