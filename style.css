@@ -117,6 +117,18 @@ input{width:100%;height:50px;border-radius:10px;border:1px solid var(--field);ba
 .btn[disabled]{opacity:.65;cursor:wait}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
+.stats{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:22px}
+.stats-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stats h3{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:26px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:12px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1.05;color:var(--gold)}
+.tile span{font-size:13px;color:var(--soft)}
+.note{margin:12px 0 0;font-size:13px;color:var(--soft)}
+.seen{margin:12px 0 0;font-size:14px;color:var(--paper-soft)}
+.seen.yes{color:#2f7a4f;font-weight:600}
+.seen.yes::before{content:"✓✓ "}
+
 /* sky band */
 .sky-band{position:relative;margin-top:80px;min-height:min(80vh,640px);display:flex;align-items:center;overflow:hidden;background:#1a1235 url(assets/wadirum.jpg) center 70%/cover;isolation:isolate}
 .sky-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0,rgba(26,21,48,.2) 22%,rgba(26,21,48,.15) 60%,rgba(26,21,48,.7) 100%)}

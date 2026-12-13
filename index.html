@@ -101,6 +101,14 @@
     </form>
 
     <form id="writeForm" class="desk" hidden>
+      <section class="stats" aria-labelledby="statsTitle">
+        <div class="stats-head">
+          <h3 id="statsTitle">Who's been here</h3>
+          <button class="link" type="button" id="refreshStats">Refresh</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <p class="note" id="statsNote"></p>
+      </section>
       <div class="paper-wrap" id="paperWrap">
         <label for="msg" class="sr">Your letter</label>
         <textarea id="msg" class="paper" rows="9" dir="auto" placeholder="I missed you today because…" required></textarea>

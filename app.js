@@ -13,6 +13,43 @@
   const opened = new Set(JSON.parse(localStorage.getItem('mv-opened') || '[]'));
   const saveOpened = () => localStorage.setItem('mv-opened', JSON.stringify([...opened]));
 
+  /* ---------------- quiet counting (abacus.jasoncameron.dev: counts only, no names) ---------------- */
+  const COUNTER = 'https://abacus.jasoncameron.dev', NS = 'mv6fb893a9b813';
+  if (token) localStorage.setItem('mv-writer', '1');
+  const isWriter = () => !!token || localStorage.getItem('mv-writer') === '1';
+  const keyFor = (id) => 'read-' + String(id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function hit(key) {
+    if (isWriter() || local) return;
+    fetch(`${COUNTER}/hit/${NS}/${key}`, { keepalive: true }).catch(() => {});
+  }
+  async function count(key) {
+    try {
+      const r = await fetch(`${COUNTER}/get/${NS}/${key}?t=${Date.now()}`, { cache: 'no-store' });
+      return r.ok ? (await r.json()).value || 0 : 0;
+    } catch { return null; }
+  }
+  hit('visits');
+  if (!localStorage.getItem('mv-visitor')) { localStorage.setItem('mv-visitor', '1'); hit('visitors'); }
+
+  const TILES = [
+    { key: 'visits', label: 'Times the page was opened' },
+    { key: 'visitors', label: 'Different browsers' },
+    { key: 'opens', label: 'Envelopes opened' },
+    { key: 'wrong', label: 'Wrong password tries' },
+    { key: 'unlocks', label: 'Unlocks on a new device' },
+  ];
+  async function showStats() {
+    const box = $('tiles');
+    box.innerHTML = TILES.map((t) => `<div class="tile"><b data-k="${t.key}">…</b><span>${t.label}</span></div>`).join('');
+    const vals = await Promise.all(TILES.map((t) => count(t.key)));
+    TILES.forEach((t, i) => { box.querySelector(`[data-k="${t.key}"]`).textContent = vals[i] == null ? '–' : vals[i]; });
+    $('statsNote').textContent = vals.includes(null)
+      ? 'The counter could not be reached just now. Try Refresh in a moment.'
+      : 'Only you see this, after unlocking. Visits from a device you have unlocked on are not counted.';
+    if (vals[4] > 1) $('statsNote').textContent += ' More than one device has unlocked the desk: if that was not you, change the password.';
+  }
+
   /* ---------------- hero: words, petals, film ---------------- */
   {
     const h1 = document.querySelector('.words');
@@ -192,7 +229,6 @@
   };
   const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   async function load() {
     try {
       if (local) throw new Error('local preview');
@@ -267,6 +303,8 @@
     await wait(1250);
     opened.add(l.id);
     saveOpened();
+    hit('opens');
+    hit(keyFor(l.id));
     const card = letterCard(l);
     card.classList.add('unfold');
     card.tabIndex = -1;
@@ -297,6 +335,14 @@
     body.textContent = l.text;
     art.append(meta, body);
     if (token) {
+      const seen = document.createElement('p');
+      seen.className = 'seen';
+      seen.textContent = 'Checking whether she opened it…';
+      count(keyFor(l.id)).then((n) => {
+        seen.textContent = n == null ? 'Could not check opens right now' : n ? `Opened ${n === 1 ? 'once' : n + ' times'}` : 'Not opened yet';
+        seen.classList.toggle('yes', !!n);
+      });
+      art.append(seen);
       const del = document.createElement('button');
       del.type = 'button';
       del.className = 'del';
@@ -388,6 +434,7 @@
     $('writeForm').hidden = false;
     $('jumpLabel').textContent = 'Writing';
     document.body.classList.add('open');
+    showStats();
   }
   function lockUp() {
     token = null;
@@ -407,8 +454,11 @@
     btn.textContent = 'Listening for the word…';
     $('pwErr').textContent = '';
     try {
-      token = await unseal($('pw').value.trim().toLowerCase());
+      const key = await unseal($('pw').value.trim().toLowerCase());
+      hit('unlocks');
+      token = key;
       sessionStorage.setItem('mv-token', token);
+      localStorage.setItem('mv-writer', '1');
       $('pw').value = '';
       form.classList.add('ok');
       await wait(650);
@@ -417,6 +467,7 @@
       $('msg').focus();
     } catch {
       $('pwErr').textContent = "That's not the word.";
+      hit('wrong');
       form.classList.remove('shake');
       void form.offsetWidth;
       form.classList.add('shake');
@@ -427,6 +478,7 @@
   });
 
   $('lockBtn').addEventListener('click', lockUp);
+  $('refreshStats').addEventListener('click', () => { showStats(); render(); });
 
   $('writeForm').addEventListener('submit', async (e) => {
     e.preventDefault();
