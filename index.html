@@ -2,74 +2,140 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Missing you</title>
 <meta name="description" content="Letters for you, written every time I miss you.">
 <meta property="og:title" content="Missing you">
 <meta property="og:description" content="Letters for you, written every time I miss you.">
 <meta property="og:image" content="https://maglobyte.github.io/missing-you/assets/hero.jpg">
 <meta name="theme-color" content="#1a1530">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1530'/%3E%3Cpath d='M7 11h18v12H7z' fill='%23f3ead9'/%3E%3Cpath d='M7 11l9 7 9-7' fill='none' stroke='%23e0457b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%239c1d44'/%3E%3Cpath d='M50.00,26.00L54.77,40.09L68.76,35.04L60.72,47.55L73.40,55.34L58.60,56.86L60.41,71.62L50.00,61.00L39.59,71.62L41.40,56.86L26.60,55.34L39.28,47.55L31.24,35.04L45.23,40.09Z' fill='%23f3ead9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#d0406a"/><stop offset=".55" stop-color="#9c1d44"/><stop offset="1" stop-color="#5e0d29"/>
+    </radialGradient>
+    <linearGradient id="stampSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a6e"/><stop offset=".7" stop-color="#c25a86"/><stop offset="1" stop-color="#f0a27a"/>
+    </linearGradient>
+    <symbol id="seal" viewBox="0 0 100 100">
+      <path d="M92.8,50.0Q92.8,50.0 94.9,55.4Q97.0,60.7 92.6,64.6Q88.2,68.4 86.7,73.3Q85.3,78.1 81.2,81.1Q77.2,84.1 74.0,88.6Q70.8,93.1 65.0,91.9Q59.3,90.6 54.6,93.1Q50.0,95.6 45.1,94.3Q40.2,93.1 34.8,92.8Q29.5,92.6 26.9,87.4Q24.3,82.3 19.0,80.6Q13.8,78.9 11.9,74.1Q10.0,69.3 7.4,64.8Q4.7,60.3 6.7,55.2Q8.8,50.0 6.4,44.8Q4.0,39.5 7.1,35.2Q10.2,30.8 12.2,26.2Q14.3,21.5 19.2,19.5Q24.0,17.4 26.6,12.2Q29.2,6.9 34.8,7.2Q40.3,7.4 45.1,6.2Q50.0,4.9 54.7,6.8Q59.4,8.7 65.2,7.7Q70.9,6.6 73.8,11.5Q76.7,16.5 81.0,19.2Q85.2,21.9 87.0,26.6Q88.9,31.3 92.9,35.3Q96.9,39.3 94.8,44.6Z" fill="url(#wax)"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#5e0d29" stroke-width="2.5" opacity=".55"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#e46a8f" stroke-width="1" opacity=".5" transform="translate(-.8 -.8)"/>
+      <path d="M50.00,26.00L54.77,40.09L68.76,35.04L60.72,47.55L73.40,55.34L58.60,56.86L60.41,71.62L50.00,61.00L39.59,71.62L41.40,56.86L26.60,55.34L39.28,47.55L31.24,35.04L45.23,40.09Z" fill="#6d1030" transform="translate(1 1.2)"/>
+      <path d="M50.00,26.00L54.77,40.09L68.76,35.04L60.72,47.55L73.40,55.34L58.60,56.86L60.41,71.62L50.00,61.00L39.59,71.62L41.40,56.86L26.60,55.34L39.28,47.55L31.24,35.04L45.23,40.09Z" fill="#c43a63"/>
+      <ellipse cx="34" cy="28" rx="12" ry="6" fill="#fff" opacity=".18" transform="rotate(-30 34 28)"/>
+    </symbol>
+    <symbol id="stamp" viewBox="0 0 60 72">
+      <rect x="0" y="0" width="60" height="72" fill="#fbf4e6"/>
+      <rect x="5" y="5" width="50" height="62" fill="url(#stampSky)"/>
+      <path d="M40 15a6 6 0 1 0 4 10a5 5 0 1 1 -4 -10z" fill="#f3ead9"/>
+      <path d="M5 58 Q18 48 30 52 T55 47 V67 H5Z" fill="#2a1e4a"/>
+      <g fill="#f5d9a8"><rect x="14" y="31" width="22" height="3"/><rect x="16" y="34" width="3" height="17"/><rect x="23.5" y="34" width="3" height="17"/><rect x="31" y="34" width="3" height="17"/><rect x="13" y="50" width="24" height="2.5"/></g>
+      <text x="30" y="64.5" text-anchor="middle" font-family="Amiri,serif" font-size="6.5" fill="#f3ead9">الأردن</text>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="top">
-  <div class="brand">Missing you</div>
-  <a class="pill" href="#write" id="jump">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  <a class="brand" href="#top">Missing you</a>
+  <a class="pill" href="#write">
+    <svg class="lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
     <span id="jumpLabel">Write a letter</span>
   </a>
 </header>
 
-<section class="hero">
+<section class="hero" id="top">
+  <video class="hero-video" id="heroVideo" muted playsinline loop preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true"></video>
+  <canvas class="sky" id="heroSky" aria-hidden="true"></canvas>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="hero-shade"></div>
   <div class="hero-text">
-    <h1>Letters for you, written every time I miss you.</h1>
-    <p class="ar" lang="ar" dir="rtl">كل ما اشتقتلِك، بكتبلِك هون</p>
+    <h1 class="words">Letters for you, written every time I miss you.</h1>
+    <p class="ar" lang="ar" dir="rtl"><span>كل ما اشتقتلِك، بكتبلِك هون</span></p>
     <p class="count" id="count">Opening the letters…</p>
+    <a class="cue" href="#letters">
+      <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect x="1" y="1" width="32" height="22" rx="2" fill="#f3ead9"/><path d="M1 2l16 12L33 2" fill="none" stroke="#c9a77c" stroke-width="1.5"/><circle cx="17" cy="13" r="4" fill="#9c1d44"/></svg>
+      <span>Open your letters</span>
+    </a>
+  </div>
+  <p class="wish" id="wish">Tap the sky to make a wish</p>
+</section>
+
+<div class="tatreez" aria-hidden="true"></div>
+
+<main>
+  <section class="letters-wrap" id="letters" aria-labelledby="lettersTitle">
+    <div class="sec-head">
+      <h2 id="lettersTitle">Your letters</h2>
+      <p class="hint" id="hint"></p>
+      <button class="link" type="button" id="openAll" hidden>Open them all</button>
+    </div>
+    <div class="letters" id="list"></div>
+  </section>
+
+  <section class="write-wrap" id="write" aria-labelledby="writeTitle">
+    <div class="tatreez small" aria-hidden="true"></div>
+    <h2 id="writeTitle">Write a letter</h2>
+
+    <form id="lockForm" class="lockbox" autocomplete="off">
+      <svg class="padlock" width="56" height="64" viewBox="0 0 56 64" aria-hidden="true">
+        <path class="shackle" d="M14 30V18a14 14 0 0 1 28 0v12" fill="none" stroke="#f5c56a" stroke-width="6" stroke-linecap="round"/>
+        <rect x="4" y="28" width="48" height="34" rx="7" fill="#f5c56a"/>
+        <path d="M28.00,36.00L29.79,41.28L35.03,39.39L32.02,44.08L36.78,47.00L31.23,47.57L31.90,53.11L28.00,49.13L24.10,53.11L24.77,47.57L19.22,47.00L23.98,44.08L20.97,39.39L26.21,41.28Z" fill="#9c1d44"/>
+      </svg>
+      <p class="muted">Only the one who knows the word can write here.</p>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p class="err" id="pwErr" role="alert"></p>
+      <button class="btn gold" type="submit" id="unlockBtn">Unlock</button>
+    </form>
+
+    <form id="writeForm" class="desk" hidden>
+      <div class="paper-wrap" id="paperWrap">
+        <label for="msg" class="sr">Your letter</label>
+        <textarea id="msg" class="paper" rows="9" dir="auto" placeholder="I missed you today because…" required></textarea>
+        <div class="fly" id="fly" aria-hidden="true">
+          <div class="fly-env">
+            <svg class="fly-flap" viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 0H100L50 50Z" fill="#e8dcc4"/></svg>
+            <svg class="fly-seal" viewBox="0 0 100 100"><use href="#seal"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="err" id="sendErr" role="alert"></p>
+      <div class="row">
+        <button class="btn ghost" type="button" id="lockBtn">Lock</button>
+        <button class="btn gold grow" type="submit" id="sendBtn">Seal it &amp; send to her</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<section class="sky-band" aria-labelledby="skyTitle">
+  <canvas class="sky" id="bandSky" aria-hidden="true"></canvas>
+  <div class="band-text">
+    <h2 id="skyTitle">Same sky, wherever you are.</h2>
+    <p class="ar small" lang="ar" dir="rtl">تحت نفس السما</p>
+    <p>Watch this page on GitHub and you'll know the moment a new letter lands. And if you want to answer, write back. Every reply gets read.</p>
+    <div class="row wrap-row">
+      <a class="btn rose" href="https://github.com/MagloByte/missing-you/subscription">Watch for letters</a>
+      <a class="btn glass" href="https://github.com/MagloByte/missing-you/issues/new?title=A%20letter%20back&body=">Write back</a>
+    </div>
   </div>
 </section>
 
-<main class="wrap">
-  <section class="letters" aria-label="Letters" id="letters"></section>
-
-  <aside class="side">
-    <div class="panel" id="write">
-      <h2>Write a letter</h2>
-      <form id="lockForm" autocomplete="off">
-        <p class="muted">Only the one who knows the word can write here.</p>
-        <label for="pw">Password</label>
-        <input id="pw" type="password" autocomplete="current-password" required>
-        <p class="err" id="pwErr" role="alert"></p>
-        <button class="btn gold" type="submit" id="unlockBtn">Unlock</button>
-      </form>
-      <form id="writeForm" hidden>
-        <label for="msg">Your letter</label>
-        <textarea id="msg" rows="8" dir="auto" placeholder="I missed you today because…" required></textarea>
-        <p class="err" id="sendErr" role="alert"></p>
-        <div class="row">
-          <button class="btn ghost" type="button" id="lockBtn">Lock</button>
-          <button class="btn gold grow" type="submit" id="sendBtn">Send to her</button>
-        </div>
-      </form>
-    </div>
-
-    <div class="panel">
-      <h2>For you, on GitHub</h2>
-      <p class="muted">Watch this repository and GitHub will tell you the moment a new letter lands. Want to answer? Write back there, any time.</p>
-      <div class="row wrap-row">
-        <a class="btn rose" href="https://github.com/MagloByte/missing-you/subscription">Watch for letters</a>
-        <a class="btn ghost" href="https://github.com/MagloByte/missing-you/issues/new?title=A%20letter%20back&body=">Write back</a>
-      </div>
-    </div>
-  </aside>
-</main>
-
 <footer class="foot">
   <span>Made in Amman, for you.</span>
-  <span>Picture made with Higgsfield</span>
+  <span>Pictures and film made with Higgsfield</span>
 </footer>
 
 <script src="app.js"></script>
